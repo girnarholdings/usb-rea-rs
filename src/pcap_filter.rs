@@ -102,7 +102,9 @@ fn parse_usb_meta(linktype: u32, raw: &[u8]) -> Option<UsbPacketMeta> {
             let payload_len = raw.len().saturating_sub(hdr_len).min(len_cap);
             let is_get_descriptor = xfer_type == 2
                 && ((flag_setup == 0 && raw[41] == 6)
-                    || (endpoint & 0x7F == 0 && payload_len >= 12 && raw.get(hdr_len + 1) == Some(&1)));
+                    || (endpoint & 0x7F == 0
+                        && payload_len >= 12
+                        && raw.get(hdr_len + 1) == Some(&1)));
             Some(UsbPacketMeta {
                 bus,
                 device,
@@ -128,7 +130,9 @@ fn parse_usb_meta(linktype: u32, raw: &[u8]) -> Option<UsbPacketMeta> {
             let payload_len = raw.len().saturating_sub(hlen).min(dlen);
             let is_get_descriptor = xfer_type == 2
                 && ((raw.get(27) == Some(&0) && raw.get(hlen + 1) == Some(&6))
-                    || (endpoint & 0x7F == 0 && payload_len >= 12 && raw.get(hlen + 1) == Some(&1)));
+                    || (endpoint & 0x7F == 0
+                        && payload_len >= 12
+                        && raw.get(hlen + 1) == Some(&1)));
             Some(UsbPacketMeta {
                 bus,
                 device,

@@ -336,7 +336,13 @@ pub fn xfer_type_name(xfer_type: u8) -> &'static str {
     }
 }
 
-fn put_uint(buf: &mut [u8], offset: usize, width: usize, endian: Endian, value: u64) -> Result<(), EncodeError> {
+fn put_uint(
+    buf: &mut [u8],
+    offset: usize,
+    width: usize,
+    endian: Endian,
+    value: u64,
+) -> Result<(), EncodeError> {
     if offset + width > buf.len() || width == 0 || width > 8 {
         return Err(EncodeError::OutOfBounds {
             offset,
@@ -355,7 +361,14 @@ fn put_uint(buf: &mut [u8], offset: usize, width: usize, endian: Endian, value: 
     Ok(())
 }
 
-fn put_bits(buf: &mut [u8], offset: usize, width: usize, bit_offset: u32, bit_width: u32, value: u64) -> Result<(), EncodeError> {
+fn put_bits(
+    buf: &mut [u8],
+    offset: usize,
+    width: usize,
+    bit_offset: u32,
+    bit_width: u32,
+    value: u64,
+) -> Result<(), EncodeError> {
     if offset + width > buf.len() || width == 0 || width > 8 {
         return Err(EncodeError::OutOfBounds {
             offset,
@@ -423,7 +436,12 @@ impl Command {
     }
 
     /// Encode this single packet with the given argument values and rolling counter `seq`.
-    pub fn encode(&self, values: &[f64], seq: u64, prev: &[Vec<u8>]) -> Result<Vec<u8>, EncodeError> {
+    pub fn encode(
+        &self,
+        values: &[f64],
+        seq: u64,
+        prev: &[Vec<u8>],
+    ) -> Result<Vec<u8>, EncodeError> {
         let mut buf = self.template()?;
         for f in &self.fields {
             match f.kind {
@@ -466,7 +484,13 @@ impl Command {
                 }
                 FieldKind::Counter => {
                     let step = f.step.unwrap_or(1) as u64;
-                    put_uint(&mut buf, f.offset, f.width, f.endian, seq.wrapping_mul(step))?;
+                    put_uint(
+                        &mut buf,
+                        f.offset,
+                        f.width,
+                        f.endian,
+                        seq.wrapping_mul(step),
+                    )?;
                 }
                 _ => {}
             }
@@ -516,12 +540,20 @@ impl Field {
             4 => format!(
                 "{}32{} ",
                 if self.signed { "i" } else { "u" },
-                if self.endian == Endian::Le { "le" } else { "be" }
+                if self.endian == Endian::Le {
+                    "le"
+                } else {
+                    "be"
+                }
             ),
             2 => format!(
                 "{}16{} ",
                 if self.signed { "i" } else { "u" },
-                if self.endian == Endian::Le { "le" } else { "be" }
+                if self.endian == Endian::Le {
+                    "le"
+                } else {
+                    "be"
+                }
             ),
             _ => {
                 if self.signed {

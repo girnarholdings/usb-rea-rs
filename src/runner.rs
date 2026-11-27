@@ -7,8 +7,8 @@
 
 use std::time::Duration;
 
-use nusb::transfer::{Buffer, Bulk, ControlOut, ControlType, Interrupt, Out, Recipient};
 use nusb::MaybeFuture;
+use nusb::transfer::{Buffer, Bulk, ControlOut, ControlType, Interrupt, Out, Recipient};
 use serde::Serialize;
 use thiserror::Error;
 

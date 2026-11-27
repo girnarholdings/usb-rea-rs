@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" width="680" height="160" role="img" aria-label="usb-rea-rs banner">
+  <defs>
+    <linearGradient id="banner-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="18%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan-glow" cx="85%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="676" height="156" rx="20" fill="url(#banner-bg)" stroke="#1E293B" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="156" rx="20" fill="url(#hero-glow)"/>
+  <rect x="2" y="2" width="676" height="156" rx="20" fill="url(#cyan-glow)"/>
+
+  <!-- Background circuit traces (right side) -->
+  <g stroke="#1E293B" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M510 26 H590 L612 48 H656"/>
+    <path d="M540 134 H600 L622 112 H656"/>
+    <path d="M584 80 H656"/>
+  </g>
+  <g fill="#334155">
+    <circle cx="510" cy="26" r="2.5"/>
+    <circle cx="540" cy="134" r="2.5"/>
+    <circle cx="584" cy="80" r="2.5"/>
+    <circle cx="656" cy="48" r="2.5"/>
+    <circle cx="656" cy="80" r="2.5"/>
+    <circle cx="656" cy="112" r="2.5"/>
+  </g>
+
+  <!-- Icon emblem -->
+  <g transform="translate(26, 20) scale(0.9375)">
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="64" y1="98" x2="64" y2="30" stroke="url(#orange)" stroke-width="6"/>
+      <path d="M64 78 L42 62 V48" stroke="url(#cyan)" stroke-width="5"/>
+      <path d="M64 68 L86 54 V42" stroke="url(#cyan)" stroke-width="5"/>
+    </g>
+    <polygon points="64,19 54,34 74,34" fill="url(#orange)"/>
+    <circle cx="42" cy="45" r="7" fill="#0B1120" stroke="url(#cyan)" stroke-width="4.5"/>
+    <rect x="79.5" y="34" width="13" height="13" rx="3" fill="#0B1120" stroke="url(#cyan)" stroke-width="4"/>
+    <circle cx="64" cy="98" r="9.5" fill="url(#orange)"/>
+    <circle cx="64" cy="98" r="4" fill="#0B1120"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="174" y="78" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="44" font-weight="700" letter-spacing="-1">usb-rea-<tspan fill="url(#orange)">rs</tspan></text>
+
+  <!-- Tagline -->
+  <text x="176" y="108" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14.5" font-weight="500" letter-spacing="0.4">Streaming USB pcap pre-filter · Typed protocol inspector · Native nusb emitter</text>
+
+  <!-- Pill accent -->
+  <rect x="176" y="121" width="108" height="20" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="230" y="135" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">RUST 2024</text>
+
+  <rect x="294" y="121" width="118" height="20" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="353" y="135" text-anchor="middle" fill="#FB923C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">PURE-RUST NUSB</text>
+</svg>

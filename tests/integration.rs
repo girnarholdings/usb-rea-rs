@@ -193,7 +193,14 @@ fn sample_protocol_json() -> &'static str {
 fn prefilter_pcap_usbmon_and_usbpcap() {
     let pkts = vec![
         // Target device (bus 1, dev 5), GET_DESCRIPTOR setup (should be kept by keep_descriptors)
-        make_usbmon_mmapped_pkt(1, 5, 0x00, 2, &[], Some([0x80, 0x06, 0x00, 0x01, 0x00, 0x00, 0x12, 0x00])),
+        make_usbmon_mmapped_pkt(
+            1,
+            5,
+            0x00,
+            2,
+            &[],
+            Some([0x80, 0x06, 0x00, 0x01, 0x00, 0x00, 0x12, 0x00]),
+        ),
         // Target device bulk OUT on ep 0x01
         make_usbmon_mmapped_pkt(1, 5, 0x01, 3, &[0x5A, 0x01, 0x10, 0x00], None),
         // Target device bulk IN on ep 0x81 (filtered out by Direction::Out)
@@ -284,10 +291,7 @@ fn infer_json_roundtrip_and_dry_run_encoding() {
     assert_eq!(report.transfers.len(), 1);
     let prefix = [0x5Au8, 0x02, 0x10, 0x04, 0xB0, 0x00];
     let crc = compute("crc16_modbus", &prefix).unwrap().to_le_bytes();
-    let expected = format!(
-        "5a 02 10 04 b0 00 {:02x} {:02x}",
-        crc[0], crc[1]
-    );
+    let expected = format!("5a 02 10 04 b0 00 {:02x} {:02x}", crc[0], crc[1]);
     assert_eq!(report.transfers[0].payload_hex, expected);
 
     // Dry-run `mode` with lookup=3 (0x47) and bitfield=5 (shifted << 1 = 0x0A, OR const 0x80 = 0x8A)
@@ -331,7 +335,10 @@ fn emit_rust_generates_valid_compilable_crate() {
         .env("RUSTFLAGS", "-D warnings")
         .status()
         .expect("failed to invoke cargo test on generated crate");
-    assert!(status.success(), "generated Rust driver crate failed cargo test");
+    assert!(
+        status.success(),
+        "generated Rust driver crate failed cargo test"
+    );
 }
 
 #[test]

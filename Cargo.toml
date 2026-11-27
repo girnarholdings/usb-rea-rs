@@ -2,18 +2,33 @@
 name = "usb-rea-rs"
 version = "0.1.0"
 edition = "2024"
-description = "Lightweight Rust companion for usb-rea: streaming USB pcap/pcapng pre-filter, infer JSON inspector, native nusb driver emitter & runner"
+description = "High-performance Rust companion for usb-rea: streaming USB pcap pre-filter, typed protocol inspector, and native nusb driver emitter/runner."
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/girnarholdings/usb-rea-rs"
+keywords = ["usb", "pcap", "reverse-engineering", "nusb", "protocol"]
+categories = ["command-line-utilities", "hardware-support", "development-tools"]
 rust-version = "1.85"
 
 [dependencies]
 anyhow = "1.0.105"
-clap = { version = "4", features = ["derive"] }
-hex = "0.4.3"
-nusb = "0.2.9"
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
+nusb = { version = "0.2.9", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 thiserror = "2.0.21"
 
 [dev-dependencies]
 tempfile = "3.27.0"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.release-small]
+inherits = "release"
+opt-level = "z"
